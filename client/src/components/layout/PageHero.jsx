@@ -1,11 +1,17 @@
-export function PageHero({ eyebrow, title, subtitle, image }) {
+export function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  image,
+  imageOpacity = "opacity-30",
+}) {
   return (
     <section className="relative overflow-hidden bg-gradient-navy text-navy-foreground">
       {image && (
         <img
           src={image}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
+          className={`absolute inset-0 h-full w-full object-cover ${imageOpacity}`}
         />
       )}
       <div className="relative mx-auto max-w-7xl px-4 py-20 text-center md:px-8 md:py-28">

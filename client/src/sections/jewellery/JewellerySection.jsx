@@ -19,14 +19,14 @@ import everyday from "@/assets/everyday.jpg";
 function Filter({ label, value, onChange, options }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">
+      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-product-gold-text">
         {label}
       </span>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`h-11 rounded-full border bg-card px-4 text-sm outline-none focus:border-gold ${
-          value !== "all" ? "border-gold" : ""
+        className={`h-11 rounded-full border bg-product-white px-4 text-sm text-product-green outline-none transition focus:border-product-gold ${
+          value !== "all" ? "border-product-gold" : "border-product-gold-light"
         }`}
       >
         {options.map((o) => (
@@ -48,6 +48,9 @@ export function JewellerySection() {
   const occasion = searchParams.get("occasion") || "all";
   const price = searchParams.get("price") || "all";
   const style = searchParams.get("style") || "all";
+
+  const productBackground =
+    "bg-gradient-to-b from-product-bg-start via-product-bg-middle to-product-bg-end";
 
   const setFilter = (patch) => {
     const next = new URLSearchParams(searchParams);
@@ -111,22 +114,23 @@ export function JewellerySection() {
   };
 
   return (
-    <>
+    <div className={`${productBackground} min-h-screen`}>
       <PageHero
         eyebrow="The Jewellery"
         title={cat?.name ?? "All Jewellery"}
         subtitle="Hallmarked gold. Certified diamonds. Designed to be worn, every day."
-        image={everyday}
+        image={cat?.heroImage ?? cat?.image ?? everyday}
+        imageOpacity="opacity-55"
       />
 
       <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
         <div className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 no-scrollbar">
           <Link
             to={makeCategoryUrl(undefined)}
-            className={`shrink-0 border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] transition ${
+            className={`shrink-0 rounded-lg border px-4 py-2 text-[11px] font-bold uppercase tracking-[0.15em] transition ${
               !category
-                ? "border-navy bg-navy text-navy-foreground"
-                : "hover:border-gold"
+                ? "border-product-green-dark bg-product-green-dark text-product-gold-light"
+                : "border-product-gold-light bg-product-white text-product-green hover:border-product-gold"
             }`}
           >
             All
@@ -136,10 +140,10 @@ export function JewellerySection() {
             <Link
               key={c.slug}
               to={makeCategoryUrl(c.slug)}
-              className={`flex shrink-0 items-center gap-2 border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] transition ${
+              className={`flex shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] transition ${
                 category === c.slug
-                  ? "border-navy bg-navy text-navy-foreground"
-                  : "hover:border-gold"
+                  ? "border-product-green-dark bg-product-green-dark text-product-gold-light"
+                  : "border-product-gold-light bg-product-white text-product-green hover:border-product-gold"
               }`}
             >
               <img
@@ -152,7 +156,7 @@ export function JewellerySection() {
           ))}
         </div>
 
-        <div className="mb-10 border-y py-5">
+        <div className="mb-10 border-y border-product-gold-light/60 py-5">
           {/* Filters */}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             <Filter
@@ -192,7 +196,7 @@ export function JewellerySection() {
             />
           </div>
 
-          <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
+          <div className="mt-4 flex items-center justify-between text-sm text-product-green-muted">
             <p>
               {list.length} {list.length === 1 ? "design" : "designs"}
               {cat ? ` in ${cat.name}` : ""}
@@ -200,7 +204,7 @@ export function JewellerySection() {
 
             <button
               onClick={clear}
-              className="cursor-pointer text-xs font-bold uppercase tracking-[0.15em] text-gold hover:underline"
+              className="cursor-pointer text-xs font-bold uppercase tracking-[0.15em] text-product-gold-text hover:underline"
             >
               Clear filters
             </button>
@@ -215,19 +219,24 @@ export function JewellerySection() {
           </div>
         ) : (
           <div className="py-24 text-center">
-            <h2 className="text-3xl">New designs arriving soon</h2>
+            <h2 className="text-3xl font-bold text-product-green">
+              New designs arriving soon
+            </h2>
 
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p className="mt-2 text-sm text-product-green-muted">
               Our karigars are crafting this collection. Explore everything else
               meanwhile.
             </p>
 
-            <Link to="/jewellery" className="btn-navy mt-6">
+            <Link
+              to="/jewellery"
+              className="mt-6 inline-flex rounded-lg bg-product-green-dark px-6 py-3 text-sm font-semibold text-product-gold-light transition hover:bg-product-green"
+            >
               View all jewellery
             </Link>
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 }

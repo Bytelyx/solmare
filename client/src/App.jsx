@@ -10,6 +10,7 @@ import { CategoriesSection } from "@/sections/home/CategoriesSection";
 import { CraftSection } from "@/sections/home/CraftSection";
 import { TestimonialsSection } from "@/sections/home/TestimonialsSection";
 import { PromiseSection } from "@/sections/home/PromiseSection";
+import Wishlist from "./sections/wishlist/Wishlist";
 
 const JewellerySection = lazy(() =>
   import("@/sections/jewellery/JewellerySection").then((m) => ({
@@ -107,6 +108,7 @@ export default function App() {
             <Route path="/about" element={<AboutSection />} />
             <Route path="/contact" element={<ContactSection />} />
             <Route path="/gift-cards" element={<GiftCardsSection />} />
+            <Route path="/wishlist" element={<Wishlist />} />
             <Route path="/cart" element={<CartSection />} />
             <Route path="/auth" element={<AuthSection />} />
             <Route path="/account" element={<AccountSection />} />
